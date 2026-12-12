@@ -9,7 +9,8 @@ CCSDD エコシステムが外部から輸入する skill を、skills の CLI �
 1. 輸入している skill
 2. skills の CLI の版と実行のしかた
 3. 取り込みと追従の手順
-4. ライセンス
+4. リポジトリの設定
+5. ライセンス
 
 ## 1. 輸入している skill
 
@@ -58,7 +59,24 @@ DISABLE_TELEMETRY=1 npx skills@1.10.1 update frontend-design -p -y
 - `check` は、上流の同じリポジトリにある取り込んでいない skill を「new skills available」と表示する。取り込む skill を増やさないため、`update` に `--discover` を付けない
 - 改行は LF に揃える（`.gitattributes`）。`computedHash` は CRLF を LF に揃えて計算するため、Windows で取り込んでも hash は変わらない
 
-## 4. ライセンス
+## 4. リポジトリの設定
+
+main の ruleset と、secret scanning と push protection は、リポジトリの設定でファイルからは効かない。所有者（リポジトリの管理者）が、このリポジトリのクローンのルートで 1 回だけ適用する（core の L233、L234）。
+
+| 設定 | 内容 |
+|---|---|
+| ruleset `main`（`.github/rulesets/main.json`） | main の削除と force push の禁止、PR の必須（承認の件数 0）、bypass なし。CI が無いため、必須のステータスチェックは置かない |
+| secret scanning と push protection | 秘密情報を含む push を GitHub が拒否する。公開リポジトリでは GitHub Secret Protection なしで使える |
+
+```bash
+gh api -X POST repos/k3-ccsdd-ecosystem/skills-vendored/rulesets --input .github/rulesets/main.json
+gh api repos/k3-ccsdd-ecosystem/skills-vendored/rulesets --jq '.[].name'   # main が出る
+gh api -X PATCH repos/k3-ccsdd-ecosystem/skills-vendored -f 'security_and_analysis[secret_scanning][status]=enabled' -f 'security_and_analysis[secret_scanning_push_protection][status]=enabled' --jq '.security_and_analysis | [.secret_scanning.status, .secret_scanning_push_protection.status]'   # ["enabled","enabled"] が出る
+```
+
+- 適用の後は、main への変更は「取り込みと追従の手順」の 1・2 のとおり、ブランチと PR で行う（main への直接の push は拒否される）
+
+## 5. ライセンス
 
 - `.agents/skills/` の下の各 skill は、その skill のフォルダのライセンスに従う（frontend-design は Apache License 2.0。`LICENSE.txt`）
 - このリポジトリでは無改変で取り込むため、変更の表示（Apache License 2.0 の第 4 条 (b)）は要らない。上流に NOTICE は無い
