@@ -53,7 +53,7 @@ DISABLE_TELEMETRY=1 npx skills@1.10.1 update frontend-design -p -y
 
 1. ブランチを切り、上の取り込みか更新を実行する
 2. PR で SKILL.md と `skills-lock.json` の差分を読み、マージする
-3. core のクローンで取り込みスクリプトを実行し、core に PR を出す（core の README の「輸入物の取り込み」）
+3. core のクローンで取り込みスクリプトを実行し、core に PR を出す（[core の保守の「輸入物の取り込み」](https://github.com/k3-ccsdd-ecosystem/core/blob/main/docs/how-to/maintain.md)）
 4. core のマージの後、雛形と製品リポジトリへ配り直す（sync-core）
 
 - `check` は、上流の同じリポジトリにある取り込んでいない skill を「new skills available」と表示する。取り込む skill を増やさないため、`update` に `--discover` を付けない
