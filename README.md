@@ -63,6 +63,8 @@ DISABLE_TELEMETRY=1 npx skills@1.10.1 update frontend-design -p -y
 
 main の ruleset と、secret scanning と push protection は、リポジトリの設定でファイルからは効かない。所有者（リポジトリの管理者）が、このリポジトリのクローンのルートで 1 回だけ適用する（core の L233、L234）。
 
+定義（`.github/rulesets/main.json`）を変える PR をマージした後に ruleset を適用し直す手順は、[core の保守の「リポジトリの設定の適用」](https://github.com/k3-ccsdd-ecosystem/core/blob/main/docs/how-to/maintain.md)にある（core の L428）。
+
 | 設定 | 内容 |
 |---|---|
 | ruleset `main`（`.github/rulesets/main.json`） | main の削除と force push の禁止、PR の必須（承認の件数 0）、bypass なし。CI が無いため、必須のステータスチェックは置かない |
